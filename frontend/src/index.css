@@ -1,0 +1,416 @@
+@import "tailwindcss";
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --savs-navy: #0b1324;
+  --savs-teal: #14b8a6;
+  --savs-coral: #f97316;
+  --savs-violet: #7c3aed;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(135deg, #0b1324 0%, #1a2744 45%, #0f172a 100%);
+  color: #e2e8f0;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out;
+}
+
+.glass-card:not(.alert):hover {
+  transform: translateY(-0.35rem);
+  border-color: rgba(20, 184, 166, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0.5rem 1rem rgba(0, 0, 0, 0.25),
+    0 1rem 2.5rem rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(124, 58, 237, 0.15);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #14b8a6, #7c3aed, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pin-display {
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.5rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #14b8a6;
+  text-shadow: 0 0 30px rgba(20, 184, 166, 0.5);
+}
+
+.nav-tabs .nav-link {
+  color: #94a3b8;
+  border: none;
+}
+
+.nav-tabs .nav-link.active {
+  background: rgba(20, 184, 166, 0.15);
+  color: #14b8a6;
+  border: none;
+  border-bottom: 2px solid #14b8a6;
+}
+
+.big-input {
+  font-size: 1.5rem !important;
+  text-align: center;
+  letter-spacing: 0.15rem;
+  font-weight: 700;
+  padding: 1rem !important;
+}
+
+.savs-btn-primary {
+  background: linear-gradient(135deg, #14b8a6, #0d9488) !important;
+  border: none !important;
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  padding: 0.85rem 1.5rem !important;
+}
+
+.savs-btn-coral {
+  background: linear-gradient(135deg, #f97316, #ea580c) !important;
+  border: none !important;
+  color: white !important;
+  font-weight: 700;
+}
+
+.form-control, .form-select {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #f1f5f9 !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 0 0.2rem rgba(20, 184, 166, 0.25) !important;
+  color: #fff !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.form-control::placeholder,
+.form-select option[value=""] {
+  color: rgba(255, 255, 255, 0.45) !important;
+  text-transform: lowercase;
+}
+
+.lowercase-placeholder::placeholder {
+  text-transform: lowercase;
+}
+
+.form-label {
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08rem;
+}
+
+.savs-logo {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+.savs-logo-sm {
+  width: 44px;
+}
+
+.savs-logo-md {
+  width: 56px;
+}
+
+.savs-logo-lg {
+  width: 72px;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.page-watermark::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/images/savs-logo.png') center center / min(50vw, 380px) no-repeat;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-shell-content {
+  position: relative;
+  z-index: 1;
+  min-height: inherit;
+}
+
+.page-shell.d-flex {
+  display: flex;
+}
+
+.page-shell.d-flex.align-items-center {
+  align-items: center;
+}
+
+.page-shell.d-flex.justify-content-center {
+  justify-content: center;
+}
+
+.badge-live {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes savs-notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.savs-notification {
+  animation: savs-notification-in 0.35s ease-out;
+}
+
+.home-hero {
+  position: relative;
+  background-color: #0b1324;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(11, 19, 36, 0.82) 0%,
+      rgba(11, 19, 36, 0.72) 35%,
+      rgba(15, 23, 42, 0.88) 70%,
+      rgba(11, 19, 36, 0.95) 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(20, 184, 166, 0.18) 0%,
+      rgba(124, 58, 237, 0.12) 45%,
+      rgba(11, 19, 36, 0.35) 100%
+    ),
+    url('/images/campus-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 19, 36, 0.15) 0%,
+    rgba(11, 19, 36, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.home-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero-title {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero-subtitle {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.home-hero .glass-card {
+  background: rgba(11, 19, 36, 0.55);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.home-hero .glass-card:hover {
+  transform: translateY(-0.5rem);
+  border-color: rgba(20, 184, 166, 0.5);
+  background: rgba(11, 19, 36, 0.72);
+  box-shadow:
+    0 0.75rem 1.5rem rgba(0, 0, 0, 0.3),
+    0 1.25rem 3rem rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(20, 184, 166, 0.12);
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    background-attachment: scroll;
+  }
+}
+
+.session-pin-panel {
+  background: rgba(20, 184, 166, 0.1);
+}
+
+.session-pin-compact {
+  font-size: 2.5rem;
+  letter-spacing: 0.35rem;
+}
+
+.session-meta-value {
+  font-family: "Courier New", monospace;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #a78bfa;
+  letter-spacing: 0.2rem;
+}
+
+.session-countdown {
+  text-align: center;
+}
+
+.session-countdown-value {
+  font-family: "Courier New", monospace;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #14b8a6;
+}
+
+.session-countdown-urgent .session-countdown-value {
+  color: #f97316;
+  animation: pulse-countdown 1s ease-in-out infinite;
+}
+
+@keyframes pulse-countdown {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.attendance-record-card {
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.attendance-timeline {
+  margin-top: 0.75rem;
+}
+
+.attendance-timeline-step {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.35rem 0;
+}
+
+.attendance-timeline-marker {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.attendance-timeline-step.completed .attendance-timeline-marker {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.attendance-timeline-step.pending .attendance-timeline-marker {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
+.fraud-alert-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  background: rgba(249, 115, 22, 0.08);
+}
+
+.fraud-alert-icon {
+  font-size: 1.1rem;
+}
+
+.fraud-alert-students {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fraud-alert-student-chip {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+}
+
+.csv-example {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.import-result {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(20, 184, 166, 0.08);
+  border: 1px solid rgba(20, 184, 166, 0.2);
+}
+
+.course-nav-tree {
+  font-family: "Courier New", monospace;
+}
+
+.student-row-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.student-reg {
+  color: #14b8a6;
+  font-size: 0.95rem;
+}
+
+.student-name {
+  font-size: 1.05rem;
+}
+
+.analytics-metric-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+}
